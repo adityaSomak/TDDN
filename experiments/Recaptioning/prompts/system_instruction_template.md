@@ -1,0 +1,1 @@
+Describe images accurately and concisely. Follow the requested word count exactly.
