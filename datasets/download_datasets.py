@@ -4,7 +4,7 @@
 Public benchmarks are fetched from their original upstream source
 (torchvision mirrors, HuggingFace Hub, or the canonical project URL).
 Project-hosted datasets (LAION recaptions, Puzzle-Perception segmentation)
-are fetched from the ``PuzzleBench`` organisation on HuggingFace.
+are fetched from Hugging Face.
 
 Supported datasets
 ------------------
@@ -37,7 +37,7 @@ Usage
     # Overwrite an already-populated target
     python download_datasets.py --dataset cifar100 --force
 
-Gated datasets (ImageNet-1K, sometimes Flickr30K) require a HuggingFace
+Gated datasets such as ImageNet-1K and Recaptioned LAION require a Hugging Face
 access token in the ``HF_TOKEN`` environment variable.
 """
 
@@ -462,7 +462,7 @@ def _dl_recaptioned_laion(target: Path) -> None:
     than 2× while extracting. The per-image ``.txt`` files inside the
     shards are skipped (captions live in ``metadata.csv``).
     """
-    _hf_snapshot(target, "PuzzleBench/Recaptioned_LAION")
+    _hf_snapshot(target, "PuzzleComm/Recaptioned_LAION")
 
     images_dir = target / "images"
     images_dir.mkdir(exist_ok=True)

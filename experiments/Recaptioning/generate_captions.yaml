@@ -1,0 +1,62 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+paths:
+  # Relative paths are resolved from the directory where the command is launched.
+  out: ${oc.env:RECAPTION_OUT,./recaption-data}
+  input: ${oc.env:CAPTION_INPUT,null}
+  output: ${oc.env:CAPTION_OUTPUT,null}
+  # Null uses the prompt templates shipped beside generate_captions.py.
+  system_instruction: ${oc.env:CAPTION_SYSTEM_INSTRUCTION,null}
+  user_instruction: ${oc.env:CAPTION_USER_INSTRUCTION,null}
+
+model:
+  name: ${oc.env:VLLM_MODEL,google/gemma-4-31B-it}
+
+api:
+  base: ${oc.env:API_BASE,null}
+  bases: ${oc.env:API_BASES,null}
+  key: ${oc.env:API_KEY,EMPTY}
+
+fields:
+  key: ${oc.env:CAPTION_KEY_FIELD,key}
+  url: ${oc.env:CAPTION_URL_FIELD,url}
+  image_path: ${oc.env:CAPTION_IMAGE_PATH_FIELD,image_path}
+  caption: ${oc.env:CAPTION_CAPTION_FIELD,caption}
+  new_caption: ${oc.env:CAPTION_NEW_CAPTION_FIELD,new_caption}
+  new_reasoning: ${oc.env:CAPTION_NEW_REASONING_FIELD,new_reasoning}
+  model: ${oc.env:CAPTION_MODEL_FIELD,model}
+  status: ${oc.env:CAPTION_STATUS_FIELD,status}
+  comments: ${oc.env:CAPTION_COMMENTS_FIELD,comments}
+  response_time: ${oc.env:CAPTION_RESPONSE_TIME_FIELD,response_time_seconds}
+  generation_params: ${oc.env:CAPTION_GENERATION_PARAMS_FIELD,generation_params}
+
+generation:
+  # A global concurrency value takes precedence over concurrency_per_instance.
+  concurrency: ${oc.env:CAPTION_CONCURRENCY,null}
+  concurrency_per_instance: ${oc.env:CAPTION_CONCURRENCY_PER_INSTANCE,32}
+  timeout: ${oc.env:CAPTION_TIMEOUT,3000}
+  max_retries: ${oc.env:CAPTION_MAX_RETRIES,5}
+  max_tokens: ${oc.env:CAPTION_MAX_TOKENS,32768}
+  temperature: ${oc.env:CAPTION_TEMPERATURE,1.0}
+  top_p: ${oc.env:CAPTION_TOP_P,0.95}
+  top_k: ${oc.env:CAPTION_TOP_K,64}
+  enable_thinking: ${oc.env:ENABLE_THINKING,true}
+  seed: ${oc.env:CAPTION_SEED,42}
+
+run:
+  max_images: ${oc.env:CAPTION_MAX_IMAGES,null}
+  smoke_test: ${oc.env:SMOKE_TEST,false}
+  rerun: ${oc.env:RERUN,false}
+  resume: ${oc.env:RESUME,true}
+
+hydra:
+  # Do not move into Hydra's generated run directory. This keeps relative paths
+  # based on the directory from which generate_captions.py was invoked.
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

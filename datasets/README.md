@@ -84,13 +84,13 @@ python download_datasets.py --dataset cifar100 --force
 | COCO-Stuff         | `Existing_Datasets/Segmentation/COCO_Stuff/`         | [images.cocodataset.org](http://images.cocodataset.org/) + [calvin.inf.ed.ac.uk](http://calvin.inf.ed.ac.uk/wp-content/uploads/data/cocostuffdataset/) (val2017 only) |
 | PASCAL-Context59   | `Existing_Datasets/Segmentation/PASCAL_Context/`     | [host.robots.ox.ac.uk](http://host.robots.ox.ac.uk/pascal/VOC/voc2010/) (VOC2010 images) + Wayback Machine snapshot of `trainval_merged.json` (Context annotations) |
 | MS-COCO-2014       | `Existing_Datasets/Vision_Language_Alignment/MS-COCO-2014/` | [images.cocodataset.org](http://images.cocodataset.org/)                              |
-| Recaptioned LAION  | `Existing_Datasets/Vision_Language_Alignment/Recaptioned_LAION/data/` | [`PuzzleBench/Recaptioned_LAION`](https://huggingface.co/datasets/PuzzleBench/Recaptioned_LAION) (508k samples, ~72 GB; the downloader extracts 30 webdataset shards into a flat `images/` dir + filename-keyed `metadata.csv`) |
+| Recaptioned LAION  | `Existing_Datasets/Vision_Language_Alignment/Recaptioned_LAION/data/` | [`PuzzleComm/Recaptioned_LAION`](https://huggingface.co/datasets/PuzzleComm/Recaptioned_LAION) (508k samples, ~72 GB; the downloader extracts 30 webdataset shards into a flat `images/` dir + filename-keyed `metadata.csv`) |
 | Puzzle-Perception  | `Puzzle_Perception/Segmentation/data/`               | [`PuzzleBench/Puzzle_Perception`](https://huggingface.co/datasets/PuzzleBench/Puzzle_Perception) (combined 30-class segmentation) |
 
 ### Authentication
 
-Gated datasets (ImageNet-1K and the `PuzzleBench/*` HuggingFace repos while
-they remain private) require a HuggingFace access token:
+Set `HF_TOKEN` to a Hugging Face access token when downloading gated datasets
+such as ImageNet-1K and Recaptioned LAION.
 
 ```bash
 export HF_TOKEN=hf_...

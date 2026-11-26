@@ -15,6 +15,38 @@ python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Download source and keep successful images only
+
+To prepare only the source data and image files, without running Gemma captioning:
+
+```bash
+python download_source_and_images.py --out ./recaption-data
+```
+
+This first downloads `source/laion-coco_v3_filter.parquet`, then tries each candidate
+image URL. Successful images are written under `images/`, and
+`source/downloaded_images.parquet` contains only rows whose images were saved. The
+download can be resumed; `images/index.jsonl` records successful downloads. Progress
+is shown with `tqdm`, and detailed messages are written to `logs/download.log`. Use
+`--max-images 300` for a small test and adjust `--concurrency` if needed.
+
+To restart an interrupted download, run the same command again. Existing successful
+images listed in `images/index.jsonl` are skipped, and failed or missing images are
+retried. To restart the image download from scratch while keeping the source parquet:
+
+```bash
+rm -rf ./recaption-data/images ./recaption-data/source/downloaded_images.parquet
+python download_source_and_images.py --out ./recaption-data
+```
+
+To remove the source parquet as well and fetch it again, delete the complete output
+directory first:
+
+```bash
+rm -rf ./recaption-data
+python download_source_and_images.py --out ./recaption-data
+```
+
 Set these before the first run:
 
 | Variable | Required | What it does |
