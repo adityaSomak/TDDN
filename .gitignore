@@ -11,6 +11,10 @@ __pycache__/
 .DS_Store
 .ipynb_checkpoints/
 
+# Run logs
+*.out
+*.log
+
 # Eval outputs (run locally; not versioned)
 **/eval_results_low_detail/
 
